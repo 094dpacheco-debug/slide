@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slide 05 — Case Study</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    @font-face { font-family: 'Season Mix Regular'; src: url('https://framerusercontent.com/assets/GX9wSshP1XN1TB3B7ILSc0q6fCg.woff2') format('woff2'); font-style: normal; font-weight: 420; }
+    @font-face { font-family: 'Inter'; src: url('https://framerusercontent.com/assets/GrgcKwrN6d3Uz8EwcLHZxwEfC4.woff2') format('woff2'); font-weight: 400; }
+    @font-face { font-family: 'Inter'; src: url('https://framerusercontent.com/assets/UjlFhCnUjxhNfep4oYBPqnEssyo.woff2') format('woff2'); font-weight: 500; }
+    @font-face { font-family: 'Inter'; src: url('https://framerusercontent.com/assets/syRNPWzAMIrcJ3wIlPIP43KjQs.woff2') format('woff2'); font-weight: 700; }
+
+    :root {
+      --bg: #0f0e0c; --beige: #e8dec4; --cream: #efedea;
+      --cream-50: #efedea80; --cream-40: #efedea66; --cream-10: #efedea1a; --cream-5: #efedea0d;
+      --brown: #211f1f; --dbrown: #252422; --green: #35c12e; --red: #fa4863;
+      --font-d: 'Season Mix Regular', Georgia, serif;
+      --font-b: 'Inter', system-ui, sans-serif;
+      --font-m: 'Geist Mono', monospace;
+      --rmd: 12px; --rsm: 8px; --rlg: 16px;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; -webkit-font-smoothing:antialiased; }
+    html, body { width:100%; height:100%; background:#080706; display:flex; align-items:center; justify-content:center; font-family:var(--font-b); color:var(--cream); }
+
+    .slide { width:1280px; height:720px; background:var(--bg); position:relative; overflow:hidden; display:flex; flex-direction:column; }
+    .pattern { position:absolute; inset:0; opacity:0.05; pointer-events:none; background-image: repeating-linear-gradient(0deg, var(--cream-10) 0px, var(--cream-10) 1px, transparent 1px, transparent 80px), repeating-linear-gradient(90deg, var(--cream-10) 0px, var(--cream-10) 1px, transparent 1px, transparent 80px); }
+    .stroke-h { width:100%; height:1px; background:var(--cream); opacity:0.1; flex-shrink:0; }
+
+    .nav { display:flex; align-items:center; justify-content:space-between; padding:16px 48px; z-index:10; position:relative; }
+    .nav-brand { font-family:var(--font-d); font-weight:420; font-size:16px; color:var(--cream); display:flex; align-items:center; gap:10px; }
+    .nav-step { font-family:var(--font-m); font-size:11px; color:var(--cream-40); letter-spacing:0.05em; }
+
+    /* MAIN */
+    .main { flex:1; display:flex; position:relative; z-index:5; padding:40px 80px 32px; gap:48px; }
+
+    /* LEFT — Testimonial */
+    .left { flex:0 0 55%; display:flex; flex-direction:column; justify-content:center; gap:32px; }
+
+    .section-tag { font-family:var(--font-b); font-size:13px; font-weight:500; color:var(--beige); letter-spacing:0.03em; }
+
+    .quote-block {
+      position:relative;
+      padding-left:24px;
+    }
+    .quote-mark {
+      position:absolute;
+      top:-8px;
+      left:0;
+      font-family:var(--font-d);
+      font-size:64px;
+      color:var(--green);
+      line-height:1;
+      opacity:0.4;
+    }
+    .quote-text {
+      font-family:var(--font-d);
+      font-weight:420;
+      font-size:26px;
+      line-height:1.35;
+      color:var(--cream);
+      letter-spacing:-0.01em;
+    }
+
+    .author {
+      display:flex;
+      align-items:center;
+      gap:16px;
+      padding-left:24px;
+    }
+    .author-avatar {
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      background:var(--dbrown);
+      border:1px solid var(--cream-10);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family:var(--font-d);
+      font-size:18px;
+      color:var(--cream-50);
+    }
+    .author-info { display:flex; flex-direction:column; gap:2px; }
+    .author-name { font-family:var(--font-b); font-size:14px; font-weight:500; color:var(--cream); }
+    .author-role { font-family:var(--font-b); font-size:12px; font-weight:400; color:var(--cream-40); }
+
+    /* RIGHT — KPIs */
+    .right { flex:1; display:flex; flex-direction:column; gap:16px; justify-content:center; }
+
+    .case-header { display:flex; flex-direction:column; gap:8px; margin-bottom:8px; }
+    .case-brand {
+      font-family:var(--font-m);
+      font-size:11px;
+      font-weight:700;
+      color:var(--cream-40);
+      text-transform:uppercase;
+      letter-spacing:0.1em;
+    }
+    .case-title {
+      font-family:var(--font-d);
+      font-weight:420;
+      font-size:20px;
+      color:var(--cream);
+    }
+
+    .kpi-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+    .kpi-card {
+      background:var(--dbrown);
+      border:1px solid var(--cream-10);
+      border-radius:var(--rmd);
+      padding:20px;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      position:relative;
+      overflow:hidden;
+    }
+    .kpi-card::before {
+      content:'';
+      position:absolute;
+      inset:0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(239,237,234,0.05) 0%, transparent 60%);
+      pointer-events:none;
+    }
+    .kpi-label { font-family:var(--font-b); font-size:10px; font-weight:400; color:var(--cream-40); position:relative; z-index:1; text-transform:uppercase; letter-spacing:0.05em; }
+    .kpi-value { font-family:var(--font-m); font-size:28px; font-weight:700; color:var(--cream); position:relative; z-index:1; line-height:1; }
+    .kpi-value.green { color:var(--green); }
+    .kpi-sub { font-family:var(--font-m); font-size:10px; color:var(--cream-40); position:relative; z-index:1; }
+
+    /* Timeline bar */
+    .timeline {
+      background:var(--dbrown);
+      border:1px solid var(--cream-10);
+      border-radius:var(--rmd);
+      padding:16px 20px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      position:relative;
+      overflow:hidden;
+    }
+    .timeline::before {
+      content:'';
+      position:absolute;
+      inset:0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(239,237,234,0.04) 0%, transparent 60%);
+      pointer-events:none;
+    }
+    .timeline-label { font-family:var(--font-b); font-size:10px; font-weight:400; color:var(--cream-40); text-transform:uppercase; letter-spacing:0.05em; flex-shrink:0; position:relative; z-index:1; }
+    .timeline-bar { flex:1; height:6px; background:var(--bg); border-radius:3px; overflow:hidden; position:relative; z-index:1; }
+    .timeline-fill { height:100%; border-radius:3px; background:linear-gradient(90deg, var(--green), #4de645); }
+    .timeline-value { font-family:var(--font-m); font-size:12px; font-weight:700; color:var(--green); flex-shrink:0; position:relative; z-index:1; }
+
+    .bottom { padding:12px 80px; z-index:10; position:relative; display:flex; align-items:center; justify-content:space-between; }
+    .bottom-text { font-family:var(--font-m); font-size:11px; color:var(--cream-40); }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <div class="pattern"></div>
+
+    <nav class="nav">
+      <div class="nav-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#efedea" stroke-width="1.5"/><circle cx="12" cy="12" r="3.5" fill="#efedea"/></svg>
+        <span>Engenharia de Receita</span>
+      </div>
+      <div class="nav-step">05 / 06 &mdash; CASE STUDY</div>
+    </nav>
+    <div class="stroke-h"></div>
+
+    <div class="main">
+      <!-- LEFT: Testimonial -->
+      <div class="left">
+        <div class="section-tag">Case real</div>
+
+        <div class="quote-block">
+          <div class="quote-mark">&ldquo;</div>
+          <div class="quote-text">Em 60 dias, o sistema encontrou oportunidades que nosso time nunca teria testado. O ROI se pagou na segunda semana.</div>
+        </div>
+
+        <div class="author">
+          <div class="author-avatar">RM</div>
+          <div class="author-info">
+            <div class="author-name">Rafael Mendes</div>
+            <div class="author-role">Head de E-commerce &mdash; NovaTech</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Case KPIs -->
+      <div class="right">
+        <div class="case-header">
+          <div class="case-brand">NovaTech &bull; Shopify Plus</div>
+          <div class="case-title">De R$380k para R$520k/m&ecirc;s em 60 dias</div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Receita mensal</div>
+            <div class="kpi-value green">+36.8%</div>
+            <div class="kpi-sub">R$380k &rarr; R$520k</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Taxa de convers&atilde;o</div>
+            <div class="kpi-value green">+42%</div>
+            <div class="kpi-sub">1.8% &rarr; 2.56%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Testes rodados</div>
+            <div class="kpi-value">23</div>
+            <div class="kpi-sub">18 winners</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Revenue per visitor</div>
+            <div class="kpi-value green">+28%</div>
+            <div class="kpi-sub">R$3.20 &rarr; R$4.10</div>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-label">Progresso</div>
+          <div class="timeline-bar">
+            <div class="timeline-fill" style="width:78%;"></div>
+          </div>
+          <div class="timeline-value">60 dias</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stroke-h"></div>
+    <div class="bottom">
+      <span class="bottom-text">Dados reais &mdash; cliente autorizado &bull; resultados individuais podem variar</span>
+      <span class="bottom-text" style="color:var(--green);">&#9679; Sistema ativo</span>
+    </div>
+  </div>
+</body>
+</html>
