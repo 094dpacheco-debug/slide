@@ -23,6 +23,21 @@
    CSS VARIABLES — Design Tokens
    ======================================== */
 :root {
+  /* Rugido Design System Tokens */
+  --bg-main:       #0a0612;   /* fundo principal dos slides */
+  --bg-surface:    #0d0c18;   /* slides alternativos / série */
+  --accent:        #A855F7;   /* acento principal, CTAs, .accent */
+  --accent-glow:   #8B3FD9;   /* glows, gradientes, accent-lines */
+  --accent-soft:   #9B50E8;   /* dots, corner deco, badge-dot */
+  --accent-light:  #CDB4FF;   /* logo gradiente start, hero */
+  --accent-dark:   #8258D6;   /* logo gradiente end */
+  --negative:      #C0283C;   /* slides de problema / dor */
+  --text-primary:  #f0ecff;   /* títulos, destaque */
+  --text-secondary:rgba(220,210,240,0.7); /* corpo, bullets */
+  --text-muted:    rgba(180,120,255,0.7); /* eyebrow, labels, meta */
+  --border:        rgba(138,60,210,0.2);
+  --border-strong: rgba(138,60,210,0.4);
+
   /* Core Colors */
   --cluster-white: #fff;
   --cluster-black: #000;
@@ -45,26 +60,6 @@
   --cluster-cream-5: #efedea0d;
   --cluster-brown-50: #211f1f80;
 
-  /* Original Framer Tokens (for reference) */
-  --token-39611b59: #fff;
-  --token-7e2d38b2: #000;
-  --token-10e9af50: #0f0e0c;
-  --token-e8ff30bc: #efedea;
-  --token-464c59a5: #e8dec4;
-  --token-11e8f38d: #211f1f;
-  --token-53eb576b: #252422;
-  --token-bff99066: #35c12e;
-  --token-5796f2be: #fa4863;
-  --token-ff724b32: #efedea0d;
-  --token-7ae60d64: #efedea1a;
-  --token-d694c868: #efedea66;
-  --token-63548846: #efedea80;
-  --token-29ae91d8: #211f1f80;
-  --token-cfdedb11: #ffffff1a;
-  --token-d1b88842: #ffffff0d;
-  --token-267cbcb9: #0000001a;
-  --token-789990a1: #0000000d;
-
   /* Typography */
   --font-display: "Season Mix Regular", serif;
   --font-body: "Inter", "Inter Placeholder", sans-serif;
@@ -86,6 +81,86 @@
   /* Transitions */
   --transition-color: color 0.4s cubic-bezier(0.44, 0, 0.56, 1);
   --transition-opacity: opacity 0.4s ease-out;
+}
+
+/* Rugido Utility Classes for Backgrounds */
+.rugido-bg-wrapper {
+  position: relative;
+  background: var(--bg-main);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  min-height: 300px;
+}
+
+.rugido-bg-gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 50%, rgba(120,60,200,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 80% at 15% 80%, rgba(90,30,160,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 30% at 60% 10%, rgba(150,80,230,0.08) 0%, transparent 50%);
+}
+
+.rugido-lines {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 340px;
+  overflow: hidden;
+}
+
+.rugido-lines-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(8deg, transparent, transparent 18px, rgba(160, 80, 255, 0.6) 18px, rgba(160, 80, 255, 0.6) 19px);
+  opacity: 0.22;
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.rugido-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  pointer-events: none;
+  background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 256 256%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E');
+}
+
+.rugido-accent-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #8B3FD9 30%, #b06bff 60%, transparent);
+  opacity: 0.7;
+}
+
+.rugido-accent-left {
+  position: absolute;
+  top: 48px;
+  bottom: 48px;
+  left: 0;
+  width: 2px;
+  background: linear-gradient(180deg, transparent, #8B3FD9 30%, #b06bff 70%, transparent);
+  opacity: 0.6;
+}
+
+.rugido-corner-deco {
+  position: absolute;
+  bottom: 12px;
+  right: 20px;
+  display: flex;
+  gap: 6px;
+  opacity: 0.4;
+}
+
+.rugido-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #9B50E8;
 }
 
 /* ========================================
