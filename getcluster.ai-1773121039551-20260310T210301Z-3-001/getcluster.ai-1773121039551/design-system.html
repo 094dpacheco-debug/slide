@@ -316,80 +316,211 @@ body {
 }
 
 /* ========================================
-   BUTTONS — All Variants
+   RUYIDO BUTTONS — All Variants
    ======================================== */
-/* Primary Button (Dark background — Beige pill) */
-.btn-primary-beige {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  height: 40px;
-  padding: 10px 16px;
-  background-color: var(--cluster-cream-5);
-  border-radius: var(--radius-pill);
+/* Primário */
+.btn-rugido-primary {
+  background: #A855F7;
+  color: #0a0612;
+  padding: 13px 28px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   border: none;
   cursor: pointer;
-  text-decoration: none;
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--cluster-text-cream);
-  transition: var(--transition-color);
-  position: relative;
-  overflow: hidden;
-}
-.btn-primary-beige:hover {
-  background-color: var(--cluster-cream-10);
-}
-.btn-primary-beige .btn-icon {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 9px;
-}
-
-/* Primary Button (Beige background — Dark text) */
-.btn-primary-dark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  height: 40px;
-  padding: 10px 16px;
-  background-color: var(--cluster-bg-dark);
-  border-radius: var(--radius-pill);
-  border: none;
-  cursor: pointer;
-  text-decoration: none;
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--cluster-black);
-  transition: var(--transition-color);
-}
-
-/* Product Card Button */
-.btn-card {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--cluster-white);
-  border-radius: var(--radius-button);
-  border: 1px solid var(--cluster-black-10);
-  padding: 8px 16px;
-  cursor: pointer;
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--cluster-black);
   transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
-.btn-card:hover {
-  box-shadow: rgba(0, 0, 0, 0.02) 0px 0.6px 1.3px -0.33px,
-              rgba(0, 0, 0, 0.03) 0px 2.3px 5px -0.67px,
-              rgba(0, 0, 0, 0.08) 0px 10px 22px -1px;
+.btn-rugido-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 0 32px rgba(168, 85, 247, 0.45);
 }
+
+/* Ghost */
+.btn-rugido-ghost {
+  background: transparent;
+  color: rgba(200, 160, 255, 0.85);
+  border: 1px solid rgba(138, 60, 210, 0.4);
+  padding: 13px 28px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-rugido-ghost:hover {
+  background: rgba(138, 60, 210, 0.12);
+  border-color: #A855F7;
+}
+
+/* Danger */
+.btn-rugido-danger {
+  background: rgba(192, 40, 60, 0.12);
+  color: #e06070;
+  border: 1px solid rgba(192, 40, 60, 0.5);
+  padding: 13px 28px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Outline */
+.btn-rugido-outline {
+  background: transparent;
+  color: #f0ecff;
+  border: 1.5px solid rgba(168, 85, 247, 0.7);
+  padding: 13px 28px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ========================================
+   RUGIDO VISUALS — Core Components
+   ======================================== */
+.rugido-visual-container {
+  width: 100%;
+  border: 1px solid var(--cluster-cream-10);
+  border-radius: var(--radius-md);
+  padding: 40px;
+  background: rgba(138, 60, 210, 0.04);
+}
+
+/* PIRÂMIDE CSS */
+.pyramid-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.pyramid-layer {
+  padding: 9px 10px;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #f0ecff;
+}
+
+/* ESCADINHA CSS */
+.steps-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.step-number {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.step-text {
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #f0ecff;
+  flex: 1;
+}
+
+/* GRID DE CARDS */
+.rugido-grid {
+  display: grid;
+  gap: 8px;
+}
+.rugido-card {
+  background: rgba(138, 60, 210, 0.08);
+  border: 1px solid rgba(138, 60, 210, 0.2);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.rugido-card-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: rgba(138, 60, 210, 0.2);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+/* TIMELINE NUMERADA */
+.timeline-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.timeline-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.timeline-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.timeline-number {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(168, 85, 247, 0.35);
+  border: 1.5px solid rgba(168, 85, 247, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: #d8b4fe;
+  flex-shrink: 0;
+}
+.timeline-line {
+  width: 1px;
+  flex: 1;
+  min-height: 20px;
+  background: linear-gradient(180deg, rgba(168, 85, 247, 0.4), rgba(138, 60, 210, 0.2));
+}
+
+/* TYPOGRAPHY */
+.accent-word {
+  color: #A855F7;
+}
+
+/* ========================================
+   BUTTONS — All Variants — Existing
+   ======================================== */
 
 /* Stroke Divider Lines */
 .stroke-h {
@@ -1474,6 +1605,56 @@ body {
 </section>
 
 <!-- ================================
+     RUGIDO BACKGROUND PATTERNS
+     ================================ -->
+<section id="rugido-backgrounds" class="ds-section">
+  <div class="ds-section-header">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+      <svg width="18" height="27" viewBox="0 0 51 77" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="lg_ds" x1="48.501" y1="9.957" x2="-1.071" y2="11.63" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#d8b4fe"/><stop offset="1" stop-color="#A855F7"/>
+          </linearGradient>
+        </defs>
+        <path d="M1.628 59.962C4.847 68.622 6.877 72.788 5.562 77C8.291 73.71 9.109 70.302 13.579 67.599C31.774 56.233 29.562 38.9 29.082 14.287C21.712 27.11 14.878 33.581 4.041 43.272C-1.599 48.619 -0.252 55.73 1.628 59.962Z" fill="url(#lg_ds)"/>
+        <path d="M30.629 14.287C32.725 40.582 31.958 54.63 18.689 66.303C36.203 59.231 40.923 42.223 41.552 0C38.111 1.613 37.128 5.043 35.08 8.586C33.483 11.082 32.625 12.947 30.629 14.287Z" fill="url(#lg_ds)"/>
+        <path d="M43.022 2.165C42.581 31.993 41.461 45.634 33.998 54.762C44.934 47.868 49.4 43.004 51 12.959C48.432 11.982 47.237 11.296 46.353 8.177C45.91 5.726 44.616 4.237 43.022 2.165Z" fill="url(#lg_ds)"/>
+      </svg>
+      <div style="width:6px;height:6px;border-radius:50%;background:#9B50E8;box-shadow:0 0 8px #9B50E8;"></div>
+      <span style="font-size:11px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:rgba(180,120,255,0.7);">RUGIDO STANDARDS</span>
+    </div>
+    <h2>Rugido Background System</h2>
+    <p>The 5 mandatory layers for every slide/section to ensure premium texture and depth.</p>
+  </div>
+
+  <div class="rugido-bg-wrapper" style="padding: 100px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-strong);">
+    <!-- 1. BG Gradient -->
+    <div class="rugido-bg-gradient"></div>
+    <!-- 2. Linhas diagonais -->
+    <div class="rugido-lines">
+      <div class="rugido-lines-pattern"></div>
+    </div>
+    <!-- 3. Noise -->
+    <div class="rugido-noise"></div>
+    <!-- 4. Accent line top -->
+    <div class="rugido-accent-top"></div>
+    <!-- 5. Accent line left -->
+    <div class="rugido-accent-left"></div>
+    <!-- Corner deco -->
+    <div class="rugido-corner-deco">
+      <div class="rugido-dot"></div>
+      <div class="rugido-dot"></div>
+      <div class="rugido-dot"></div>
+    </div>
+
+    <div style="position:relative; z-index: 10; text-align: center;">
+      <h3 style="font-size: 32px; font-weight: 800; color: #f0ecff; margin-bottom: 20px;">Textured <span class="accent-word">Depth</span></h3>
+      <p style="color: var(--text-secondary); max-width: 500px;">Combine gradients, lines, noise, and subtle accents for the Rugido signature look.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================
      3) UI COMPONENTS
      ================================ -->
 <section id="components" class="ds-section">
@@ -1512,6 +1693,29 @@ body {
       <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
         <button class="btn-card">Order now</button>
         <span style="font-family: var(--font-mono); font-size: 10px; color: var(--cluster-cream-40);">Card Button (white bg)</span>
+      </div>
+    </div>
+
+    <!-- RUGIDO BUTTONS -->
+    <div style="margin-top: 48px;">
+      <div class="type-row-label" style="margin-bottom: 24px; font-size: 13px;">Rugido Standard Buttons</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center;">
+        <div style="display: flex; flex-direction: column; gap: 8px; align-items: center;">
+          <button class="btn-rugido-primary">Começar agora</button>
+          <span style="font-family: var(--font-mono); font-size: 10px; color: var(--cluster-cream-40);">Primary CTA</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; align-items: center;">
+          <button class="btn-rugido-ghost">Como funciona</button>
+          <span style="font-family: var(--font-mono); font-size: 10px; color: var(--cluster-cream-40);">Ghost Variant</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; align-items: center;">
+          <button class="btn-rugido-danger">Resolver agora</button>
+          <span style="font-family: var(--font-mono); font-size: 10px; color: var(--cluster-cream-40);">Danger/Negative</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; align-items: center;">
+          <button class="btn-rugido-outline">Acessar material</button>
+          <span style="font-family: var(--font-mono); font-size: 10px; color: var(--cluster-cream-40);">Outline/Link</span>
+        </div>
       </div>
     </div>
   </div>
@@ -1701,26 +1905,172 @@ body {
   <div>
     <div class="type-row-label" style="margin-bottom: 24px; font-size: 13px;">Integration Accordion</div>
     <div style="max-width: 600px;">
-      <div class="integration-item">
-        <div class="integration-header">
-          <div class="integration-header-left">
-            <svg class="integration-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-            <span class="integration-label">Data Layer</span>
-          </div>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cluster-cream-50)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-        </div>
-        <div class="integration-body">
-          <div class="integration-desc">Our MIT trained data scientists built an analysis layer that extracts your current performance.</div>
-          <div class="integration-bullet">
-            <svg class="integration-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
-            <span style="font-size: 13px; color: var(--cluster-cream-50); line-height: 1.5;">Pulls your Shopify data as well as your customer behavior data from GA4, Heatmaps, etc.</span>
-          </div>
-          <div class="integration-bullet">
-            <svg class="integration-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
-            <span style="font-size: 13px; color: var(--cluster-cream-50); line-height: 1.5;">Establishes a performance baseline automatically.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- RUGIDO VISUAL LIBRARY -->
+  <div style="margin-top: 80px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+      <svg width="18" height="27" viewBox="0 0 51 77" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M1.628 59.962C4.847 68.622 6.877 72.788 5.562 77C8.291 73.71 9.109 70.302 13.579 67.599C31.774 56.233 29.562 38.9 29.082 14.287C21.712 27.11 14.878 33.581 4.041 43.272C-1.599 48.619 -0.252 55.73 1.628 59.962Z" fill="#A855F7"/>
+        <path d="M30.629 14.287C32.725 40.582 31.958 54.63 18.689 66.303C36.203 59.231 40.923 42.223 41.552 0C38.111 1.613 37.128 5.043 35.08 8.586C33.483 11.082 32.625 12.947 30.629 14.287Z" fill="#A855F7"/>
+        <path d="M43.022 2.165C42.581 31.993 41.461 45.634 33.998 54.762C44.934 47.868 49.4 43.004 51 12.959C48.432 11.982 47.237 11.296 46.353 8.177C45.91 5.726 44.616 4.237 43.022 2.165Z" fill="#A855F7"/>
+      </svg>
+      <div style="width:6px;height:6px;border-radius:50%;background:#9B50E8;box-shadow:0 0 8px #9B50E8;"></div>
+      <span style="font-size:11px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:rgba(180,120,255,0.7);">VISUAL LIBRARY</span>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+      <!-- PIRÂMIDE -->
+      <div>
+        <div class="type-row-label" style="margin-bottom: 16px;">Pirâmide CSS (Hierarquia)</div>
+        <div class="rugido-visual-container">
+          <div class="pyramid-container">
+            <div class="pyramid-layer" style="width:28%; background:rgba(168,85,247,0.45); border:1px solid rgba(168,85,247,0.6);">ESTRATÉGIA</div>
+            <div class="pyramid-layer" style="width:48%; background:rgba(138,60,210,0.35); border:1px solid rgba(168,85,247,0.4);">EXECUÇÃO</div>
+            <div class="pyramid-layer" style="width:68%; background:rgba(110,40,180,0.30); border:1px solid rgba(168,85,247,0.3);">OPERAÇÃO</div>
+            <div class="pyramid-layer" style="width:88%; background:rgba(85,25,150,0.25); border:1px solid rgba(168,85,247,0.22);">DADOS</div>
           </div>
         </div>
       </div>
+      <!-- ESCADINHA -->
+      <div>
+        <div class="type-row-label" style="margin-bottom: 16px;">Escadinha CSS (Progressão)</div>
+        <div class="rugido-visual-container">
+          <div class="steps-container">
+            <div class="step-item">
+              <div class="step-number" style="background:rgba(168,85,247,0.35); border:1.5px solid rgba(168,85,247,0.7); color:#d8b4fe;">01</div>
+              <div class="step-text" style="background:rgba(168,85,247,0.12); border:1px solid rgba(168,85,247,0.25);">Prospecção Ativa</div>
+            </div>
+            <div class="step-item" style="padding-left:24px;">
+              <div class="step-number" style="background:rgba(168,85,247,0.35); border:1.5px solid rgba(168,85,247,0.7); color:#c084fc;">02</div>
+              <div class="step-text" style="background:rgba(168,85,247,0.10); border:1px solid rgba(168,85,247,0.22);">Qualificação</div>
+            </div>
+            <div class="step-item" style="padding-left:48px;">
+              <div class="step-number" style="background:rgba(168,85,247,0.35); border:1.5px solid rgba(168,85,247,0.7); color:#a87be8;">03</div>
+              <div class="step-text" style="background:rgba(168,85,247,0.09); border:1px solid rgba(168,85,247,0.20);">Fechamento</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- FUNIL SVG -->
+      <div>
+        <div class="type-row-label" style="margin-bottom: 16px;">Funil SVG (Fluxo)</div>
+        <div class="rugido-visual-container" style="padding: 20px;">
+          <svg viewBox="0 0 280 200" style="width:100%;">
+            <defs>
+              <linearGradient id="fg1_v" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#8B3FD9" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="#A855F7" stop-opacity="0.6"/>
+              </linearGradient>
+              <linearGradient id="fg2_v" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#8B3FD9" stop-opacity="0.7"/>
+                <stop offset="100%" stop-color="#A855F7" stop-opacity="0.5"/>
+              </linearGradient>
+            </linearGradient>
+            </defs>
+            <polygon points="10,10 270,10 245,48 35,48" fill="url(#fg1_v)" stroke="rgba(168,85,247,0.4)" stroke-width="1"/>
+            <text x="140" y="33" text-anchor="middle" fill="rgba(240,236,255,0.9)" font-family="Inter,sans-serif" font-size="11" font-weight="600">ATRAÇÃO · NÍVEL 1</text>
+            <polygon points="35,52 245,52 220,90 60,90" fill="url(#fg2_v)" stroke="rgba(168,85,247,0.3)" stroke-width="1"/>
+            <text x="140" y="75" text-anchor="middle" fill="rgba(240,236,255,0.9)" font-family="Inter,sans-serif" font-size="11" font-weight="600">CONVERSÃO · NÍVEL 2</text>
+          </svg>
+        </div>
+      </div>
+      <!-- SPLIT LAYOUT -->
+      <div>
+        <div class="type-row-label" style="margin-bottom: 16px;">Split Layout (Conceito + Foto)</div>
+        <div class="rugido-visual-container" style="padding: 20px; height: 180px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;height:100%;">
+            <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+              <div style="font-size:14px;font-weight:700;color:#f0ecff;">Método Rugido</div>
+              <div style="font-size:11px;color:var(--text-secondary);">Design que vende 24/7.</div>
+            </div>
+            <div style="border:1px dashed rgba(138,60,210,0.25);border-radius:14px;background:rgba(138,60,210,0.04);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;">
+              <span style="font-size:10px;text-transform:uppercase;color:rgba(138,60,210,0.3);">Placeholder</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRID DE CARDS -->
+      <div>
+        <div class="type-row-label" style="margin-bottom: 16px;">Grid de Cards (Benefícios)</div>
+        <div class="rugido-visual-container">
+          <div class="rugido-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="rugido-card">
+              <div class="rugido-card-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+              </div>
+              <div style="font-size:11px;font-weight:700;color:#f0ecff;margin-bottom:3px;">ESCALABILIDADE</div>
+              <div style="font-size:10px;color:var(--text-secondary);">Pronto para crescer.</div>
+            </div>
+            <div class="rugido-card">
+              <div class="rugido-card-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </div>
+              <div style="font-size:11px;font-weight:700;color:#f0ecff;margin-bottom:3px;">VELOCIDADE</div>
+              <div style="font-size:10px;color:var(--text-secondary);">Recorde de tempo.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIMELINE NUMERADA -->
+      <div>
+        <div class="type-row-label" style="margin-bottom: 16px;">Timeline Numerada</div>
+        <div class="rugido-visual-container">
+          <div class="timeline-container">
+            <div class="timeline-item">
+              <div class="timeline-left">
+                <div class="timeline-number">1</div>
+                <div class="timeline-line"></div>
+              </div>
+              <div style="padding-top:5px;padding-bottom:16px;">
+                <div style="font-size:12px;font-weight:700;color:#f0ecff;margin-bottom:3px;">DIAGNÓSTICO</div>
+                <div style="font-size:11px;color:var(--text-secondary);">Análise profunda.</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-left"><div class="timeline-number">2</div></div>
+              <div style="padding-top:5px;">
+                <div style="font-size:12px;font-weight:700;color:#f0ecff;margin-bottom:3px;">PRODUÇÃO</div>
+                <div style="font-size:11px;color:var(--text-secondary);">Execução Rugido.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABELA -->
+      <div style="grid-column: span 2;">
+        <div class="type-row-label" style="margin-bottom: 16px;">Tabela Comparativa</div>
+        <div class="rugido-visual-container">
+          <table style="width:100%;border-collapse:collapse;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:8px;font-size:10px;color:var(--text-muted);border-bottom:1px solid var(--border);">RECURSO</th>
+                <th style="text-align:left;padding:8px;font-size:10px;color:var(--accent);border-bottom:1px solid var(--border);">RUGIDO</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:8px;font-size:11px;color:#f0ecff;border-bottom:1px solid var(--border);">Design Custom</td>
+                <td style="padding:8px;border-bottom:1px solid var(--border);"><span style="color:#74f5a1;font-size:9px;font-weight:700;">SIM</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- HERO HEADLINE -->
+      <div style="grid-column: span 2;">
+        <div class="type-row-label" style="margin-bottom: 16px;">Hero Headline</div>
+        <div class="rugido-visual-container" style="background:var(--bg-surface);">
+          <div style="font-size:24px;font-weight:900;color:#f0ecff;">O PODER DO <span class="accent-word">MÉTODO</span></div>
+          <p style="font-size:12px;color:var(--text-secondary);">Resultados que falam por si.</p>
+        </div>
+      </div>
+    </div>
     </div>
   </div>
 </section>
